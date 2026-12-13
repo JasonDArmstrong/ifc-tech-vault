@@ -27,6 +27,7 @@ Combined summary of the 2026-12-13 investigations (iCUE/Stream Deck, general hea
 - **Razer Synapse:** removed by hand, because its uninstaller was broken (error -1).
 - **Adobe:** all apps and Creative Cloud removed with Adobe's silent `Setup.exe` uninstaller (no sign-in needed).
 - **Apps:** JD removed 32 programs and 9 Store apps (126 → 94 programs).
+- **e-Sword 15.2:** the normal setup kept failing (error 1603) because its Bible fonts were in use. It installed from the MSI with Restart Manager disabled. The fonts update at the next reboot.
 - `CorsairCpuIdService` crashed once at boot (12:18) and recovered. If it repeats, look at the NVIDIA driver or the BIOS defaults.
 
 ## Open items
