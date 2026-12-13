@@ -48,11 +48,10 @@
     "//Projects/Projects/Training",
     "//Projects/Projects/Video Editing",
     "//User Guide/User Guide/Software",
-    "//User Guide",
-    "//web-publish",
     "//User Guide/User Guide/Procedures",
-    "//Sound System",
-    "//Sound System/Sound System/IFC Sound System Users Guide"
+    "//Sound System/Sound System/IFC Sound System Users Guide",
+    "//Workbench",
+    "//Workbench/Workbench/Projects Journal"
   ],
   "expandFolderOnClick": true,
   "spacesFolder": "Tags",
