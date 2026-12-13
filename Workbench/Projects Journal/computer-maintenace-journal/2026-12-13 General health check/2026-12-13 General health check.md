@@ -10,7 +10,37 @@ status: investigation complete – no changes made – plan awaiting approval
 > [!info] Scope
 > Read-only sweep of event logs, OBS logs, storage, drivers, power settings, crashes, and startup apps, done while OBS was recording. **Nothing was changed.** Some checks need an administrator session and are listed at the end.
 > iCUE / Stream Deck / Armoury Crate / Razer / AI Suite are covered in [[2026-12-13 iCUE and Stream Deck investigation]].
-> Details: `c:\ifc-projects\computer-maintenance\technical-findings-2026-12-13-general-health.md`
+> Details: `c:\ifc-projects\computer-maintenance\2026-12-13 General health check\technical-findings-2026-12-13-general-health.md`
+
+## Update – Speccy export + backup check
+
+> [!danger] Two new high-priority findings
+> 1. **No working backup since May 2025.** The weekly task "Audacit_ Weekly_Backup_2025" (Sundays 7 PM) runs `C:\Scripts\audacity_backup.cmd`, but **C:\Scripts no longer exists**, so it fails every week. The last backup log (5/25/2025) shows rclone to the NAS (192.168.10.5, `/mnt/pool/IFC/2025_Audacity`) reporting 45 files missing.
+> 2. **The PC is overclocked.** The base clock is 102.6 MHz (should be 100) and all cores run at 4.82 GHz (Intel spec all-core: 4.6 GHz). The RAM runs at 2735 MT/s as a side effect. This most likely explains the weekly corrected CPU errors. It's probably the doing of ASUS AI Suite's auto-tuning or a BIOS "AI Overclock" setting, and **removing AI Suite may not undo it**.
+
+Other Speccy facts:
+- **SSD health can't be read**: SMART is hidden because the drive runs in Intel RST "RAID" mode. Try Samsung Magician or CrystalDiskInfo.
+- **The recovery partition is almost full** (115 MB free of 999 MB). That's likely why the Windows Recovery update failed.
+- **Hyper-V is running** (Docker / Podman). That's unusual on a live AV machine and can add audio/video latency.
+- Temperatures are fine (CPU 43 °C, board 36 °C, GPU 54 °C).
+
+**Plan additions (not done):**
+- [ ] **BIOS (same visit as Q-Fan and the BIOS update):** Load Optimized Defaults → BCLK 100 MHz, no AI Overclock / Multi-Core Enhancement beyond Intel limits → RAM: XMP (DDR4-3000) or 2933. Then watch whether the WHEA errors stop.
+- [ ] **Backup:** rebuild the backup (script + rclone config, or another tool). Cover **Audacity projects and OBS recordings**, make it report failures, and do a test restore. Check that the NAS at 192.168.10.5 is reachable from 192.168.5.x.
+- [ ] **SSD:** read its health with Samsung Magician / CrystalDiskInfo.
+- [ ] **Recovery partition:** enlarge it (or rebuild WinRE). Do this only after a backup exists.
+- [ ] Decide whether Docker Desktop / Podman (and Hyper-V) belong on this PC.
+
+**Questions:** answered below.
+
+> [!note] JD's answers (same day) – supersede the backup and Docker items above
+> - **Backups do exist:** audio is copied to USB **every day** (manual), sermons are uploaded to **SermonAudio**, and Obsidian goes to **GitHub**. The NAS is **not** a target anymore (the VPN attempt didn't work).
+>   → The failing task "Audacit_ Weekly_Backup_2025" is a leftover. Plan: **disable or delete it** (no other action).
+>   → Remaining gap: no backup of the Windows install itself (system image) – optional, low priority.
+> - **New 240 GB SSD** goes in within the next few weeks. Plan: make it the **OBS recording drive** (recordings are ~1 GB/hour at the current settings, so 240 GB is plenty). That removes the "recording fills C:" risk; still turn off "Keep recording when stream stops".
+> - **Docker is used a lot** → Hyper-V stays. Drop the Docker/Podman/Hyper-V item.
+
+---
 
 ## Bottom line
 

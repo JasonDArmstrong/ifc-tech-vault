@@ -9,7 +9,7 @@ status: investigation complete – no changes made – plan awaiting approval
 
 > [!info] Scope
 > Read-only investigation. I read the Windows event logs (System, Application, Code Integrity, Winlogon), the iCUE and Corsair service logs, the Stream Deck logs, installed software, drivers, and USB device history. **Nothing on the PC was changed.**
-> Detailed evidence: `c:\ifc-projects\computer-maintenance\technical-findings-2026-12-13-icue-streamdeck.md`. Log copies are in `c:\ifc-projects\computer-maintenance\evidence\`.
+> Detailed evidence: `c:\ifc-projects\computer-maintenance\2026-12-13 iCUE and Stream Deck investigation\technical-findings-2026-12-13-icue-streamdeck.md`. Log copies are in `c:\ifc-projects\computer-maintenance\2026-12-13 iCUE and Stream Deck investigation\evidence\`.
 
 ## Update – after JD's answers (same day)
 
